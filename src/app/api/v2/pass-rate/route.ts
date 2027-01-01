@@ -124,6 +124,13 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid pass-rate filters' }, { status: 400 });
   }
 
+  if (process.env.USE_MOCK === 'true' && process.env.E2E_MOCK_DATA === 'true') {
+    const { default: fixture } = await import('@/lib/repositories/e2e/fixtures/passRate.json');
+    return NextResponse.json(fixture, {
+      headers: { 'Cache-Control': 'no-store' },
+    });
+  }
+
   const cached = state.cache.get(cacheKey(major, year));
   if (cached) {
     const stale = Date.now() - cached.fetchedAt >= TTL_MS;

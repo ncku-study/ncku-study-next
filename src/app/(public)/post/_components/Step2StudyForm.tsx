@@ -74,6 +74,7 @@ function Dropdown({
       </label>
       <div
         role="button"
+        aria-label={label}
         tabIndex={0}
         aria-haspopup="listbox"
         aria-expanded={open}

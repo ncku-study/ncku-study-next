@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useQuery } from '@tanstack/react-query';
 import { adminApiFetch, apiFetch } from '@/lib/api-client';
@@ -26,6 +26,8 @@ export default function MajorGrid({ isAdmin = false, renderClientModal = true }:
     category: '',
   });
   const [selectedComment, setSelectedComment] = useState<CommentDTO | null>(null);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   const majorRoute = useOptionalMajorModalRoute();
 
   const isDefaultFilter = filters.college === '' && filters.department === '' && filters.year === '' && filters.category === '';
@@ -61,7 +63,7 @@ export default function MajorGrid({ isAdmin = false, renderClientModal = true }:
   const comments = data?.data || [];
 
   return (
-    <main className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden max-sm:-mx-4">
+    <main data-testid="major-page" data-hydrated={hydrated} className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden max-sm:-mx-4">
       <div className="h-20 max-lg:h-40 max-sm:h-36">
         <MajorFilters filters={filters} onChange={setFilters} isAdmin={isAdmin} />
       </div>

@@ -36,9 +36,13 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts",
     ".next-3100/types/**/*.ts",
-    ".next-3100/dev/types/**/*.ts"
+    ".next-3100/dev/types/**/*.ts",
+    ".next-e2e-runner/types/**/*.ts",
+    ".next-e2e-runner/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    ".next-e2e",
+    ".next-e2e-*"
   ]
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useQuery } from '@tanstack/react-query';
 import { adminApiFetch, apiFetch } from '@/lib/api-client';
@@ -14,6 +14,8 @@ import { StudyCardsSkeleton } from '@/components/layout/PageSkeletons';
 
 export function StudyList({ isAdmin = false, renderClientModal = true }: { isAdmin?: boolean; renderClientModal?: boolean }) {
   const t = useTranslations('study');
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   const [filter, setFilter] = useState<StudyFilterState>({ categories: [], stats: [], years: [] });
   const studyRoute = useOptionalStudyModalRoute();
   const isDefaultFilter = filter.categories.length === 0 && filter.stats.length === 0 && filter.years.length === 0;
@@ -39,7 +41,7 @@ export function StudyList({ isAdmin = false, renderClientModal = true }: { isAdm
   });
 
   return (
-    <div className="grid grid-cols-1 overflow-y-hidden" style={{ gridTemplateRows: '50px auto' }}>
+    <div data-testid="study-page" data-hydrated={hydrated} className="grid grid-cols-1 overflow-y-hidden" style={{ gridTemplateRows: '50px auto' }}>
       <section className="flex items-center flex-wrap px-2 w-fit h-20 mb-4 row-start-1 col-start-1 col-end-2">
         <div className="relative m-3 min-w-48" style={{ margin: '8px' }}>
           <StudyFilterPopup filter={filter} onFilterChange={setFilter} isAdmin={isAdmin} />

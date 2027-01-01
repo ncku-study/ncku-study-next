@@ -21,7 +21,6 @@ type StudyFormValues = {
   statistics: Record<string, string | number>;
   otherStat: Array<{ name: string; value: string }>;
   content: string;
-  [key: string]: unknown;
 };
 
 const inputClass =

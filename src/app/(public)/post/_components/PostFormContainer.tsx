@@ -218,7 +218,7 @@ export function PostFormContainer(props?: PostFormEditProps) {
       {/* Preview Modal */}
       {isPreviewOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 bg-white p-0 outline-none" style={{ padding: "5px" }}>
+          <div role="dialog" aria-modal="true" aria-label={t("previewConfirm")} className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 bg-white p-0 outline-none" style={{ padding: "5px" }}>
             <h4 className="text-center text-[1.5rem]">{t("previewConfirm")}</h4>
             <hr className="border-modal-divider" />
             <Step3Preview />

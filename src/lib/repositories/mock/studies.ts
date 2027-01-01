@@ -64,7 +64,12 @@ export class MockStudyRepository implements StudyRepository {
   }
 
   async create(data: CreateStudyInput): Promise<StudyDTO> {
-    const item: StudyDTO = { id: randomUUID(), ...data };
+    const id = randomUUID();
+    const item: StudyDTO = {
+      ...data,
+      id,
+      otherStat: data.otherStat.map((stat) => ({ ...stat, id: stat.id ?? randomUUID(), study_id: id })),
+    };
     store.push(item);
     return { ...item };
   }
