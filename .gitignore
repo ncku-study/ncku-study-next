@@ -25,6 +25,7 @@
 /build
 
 # misc
+/.sisyphus/
 .DS_Store
 *.pem
 
