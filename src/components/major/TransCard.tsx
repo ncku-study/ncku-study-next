@@ -69,7 +69,7 @@ export function TransCard({ data, isAdmin = false, onOpen }: TransCardProps) {
   };
 
   return (
-    <div className={`relative border border-card-border p-2 text-card-text rounded-2xl h-72 w-88 box-border max-sm:border-x-0 max-sm:border-t-0 max-sm:w-full max-sm:m-0 max-sm:rounded-none max-sm:h-58 ${cls}`}>
+    <div data-testid="major-card" className={`relative border border-card-border p-2 text-card-text rounded-2xl h-72 w-88 box-border max-sm:border-x-0 max-sm:border-t-0 max-sm:w-full max-sm:m-0 max-sm:rounded-none max-sm:h-58 ${cls}`}>
       <div className="grid box-border w-84 h-64 px-4 pt-2 pb-0 max-sm:w-full max-sm:h-50" style={{ gridTemplateColumns: '57px auto', gridTemplateRows: 'auto 30px', gridTemplateAreas: '"icon main" "year tags"' }}>
         <div className={`flex justify-center items-center font-semibold w-16 h-16 scale-105 translate-y-px will-change-transform rounded-full my-4 mx-auto ${bg} ${text}`} style={{ gridArea: 'icon' }}>
           {data.category ? data.category[0] : ''}

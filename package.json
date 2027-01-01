@@ -9,10 +9,10 @@
         "build": "next build",
         "start": "next start",
         "prod": "next build && next start",
-        "lint": "eslint src/",
+        "lint": "eslint src/ tests/",
         "migrate": "tsx scripts/migrate.ts",
         "typecheck": "tsc --noEmit",
-        "test:e2e": "playwright test"
+        "test:e2e": "node scripts/run-e2e.mjs"
     },
     "dependencies": {
         "@auth/core": "^0.34.3",

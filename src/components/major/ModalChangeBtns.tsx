@@ -63,10 +63,10 @@ function ChangeBtn({
   };
 
   if (useClientNavigation) {
-    return <a href={href} onClick={onClick} className="w-20 flex-none flex justify-center items-center cursor-pointer">{arrow}</a>;
+    return <a href={href} aria-label={direction === "right" ? "next" : "previous"} onClick={onClick} className="w-20 flex-none flex justify-center items-center cursor-pointer">{arrow}</a>;
   }
 
-  return <Link href={href} onClick={() => onNavigate(href)} className="w-20 flex-none flex justify-center items-center cursor-pointer">{arrow}</Link>;
+  return <Link href={href} aria-label={direction === "right" ? "next" : "previous"} onClick={() => onNavigate(href)} className="w-20 flex-none flex justify-center items-center cursor-pointer">{arrow}</Link>;
 }
 
 export function ModalPrevBtn({ currentId, basePath = '/major' }: { currentId: number; basePath?: string }) {

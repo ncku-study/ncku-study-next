@@ -15,6 +15,7 @@ export default function StudyModalOverlay({ children, onClose }: StudyModalOverl
 
   return (
     <div
+      data-testid="study-modal-overlay"
       className="fixed inset-0 bg-overlay z-50"
       onClick={close}
     >

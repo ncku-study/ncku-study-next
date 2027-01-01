@@ -1,8 +1,5 @@
 import type { NextConfig } from "next";
 import path from "path";
-import createNextIntlPlugin from "next-intl/plugin";
-
-const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 const noStoreHeaders = [
   { key: 'Cache-Control', value: 'no-store, no-cache, must-revalidate, proxy-revalidate' },
@@ -18,6 +15,8 @@ const publicApiCacheHeaders = [
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  distDir: process.env.E2E_MOCK_DATA === 'true' ? '.next-e2e-runner' : '.next',
+  agentRules: process.env.E2E_MOCK_DATA === 'true' ? false : undefined,
   // next-auth@5.0.0-beta.31 currently exposes type declarations that are
   // incompatible with this project's React/Next versions. Only the EC2 deploy
   // command sets this flag, so local and CI type checks still surface the issue.
@@ -30,6 +29,11 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   turbopack: {
     root: path.resolve(__dirname),
+    // The E2E server only needs the request-config alias. Avoid loading the
+    // optional native extractor used by the next-intl plugin in this server.
+    ...(process.env.E2E_MOCK_DATA === 'true' && {
+      resolveAlias: { 'next-intl/config': './src/i18n/request.ts' },
+    }),
   },
   async redirects() {
     return [
@@ -68,4 +72,6 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withNextIntl(nextConfig);
+export default process.env.E2E_MOCK_DATA === 'true'
+  ? nextConfig
+  : require('next-intl/plugin')('./src/i18n/request.ts')(nextConfig);
